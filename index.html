@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三苦深度探索 - 進階版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .button-hover {
+            transition: all 0.2s ease;
+        }
+        
+        .button-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .selected-glow {
+            box-shadow: 0 0 25px rgba(147, 51, 234, 0.5);
+            border-width: 3px !important;
+            transform: scale(1.05);
+        }
+        
+        .selected-button {
+            font-weight: 700 !important;
+            font-size: 1.1rem !important;
+            padding: 0.875rem 1.5rem !important;
+            border-width: 3px !important;
+            position: relative;
+        }
+        
+        .selected-button::after {
+            content: "✓";
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .category-button {
+            font-size: 1.1rem;
+            padding: 0.875rem 1.5rem;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .high-contrast {
+            filter: contrast(1.2);
+        }
+        
+        .comparison-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border: 3px solid #cbd5e1;
+        }
+        
+        .user-choice {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 3px solid #3b82f6;
+        }
+        
+        .common-answer {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 3px solid #f59e0b;
+        }
+        
+        .match-indicator {
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .difference-indicator {
+            background: #f59e0b;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .analysis-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 2px solid #0ea5e9;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #8b5cf6, #a855f7, #c084fc);
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="max-w-6xl mx-auto p-4 sm:p-6">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 fade-in">
+            <!-- 標題區域 -->
+            <div class="text-center mb-8">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <i class="fas fa-sparkles text-purple-600 text-3xl"></i>
+                    <h1 class="text-3xl sm:text-4xl font-bold text-purple-800">三苦深度探索</h1>
+                </div>
+                <p class="text-gray-600 mb-2 text-lg">這些情境較為複雜，邀請你更細緻地觀察</p>
+                <p class="text-sm text-purple-600 font-medium">💭 可以選擇多個答案，沒有標準答案</p>
+            </div>
+
+            <!-- 三苦說明 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="p-8 rounded-xl border-3 bg-red-50 border-red-300 card-hover">
+                    <h3 class="font-bold text-2xl mb-4 text-red-800">苦苦</h3>
+                    <p class="text-gray-700 text-lg mb-4">本質就是痛苦的感受</p>
+                    <div class="text-base text-red-600 font-medium">
+                        <i class="fas fa-heart-broken mr-2"></i>
+                        直接的痛苦體驗
+                    </div>
+                </div>
+                <div class="p-8 rounded-xl border-3 bg-yellow-50 border-yellow-300 card-hover">
+                    <h3 class="font-bold text-2xl mb-4 text-yellow-800">壞苦</h3>
+                    <p class="text-gray-700 text-lg mb-4">快樂消失帶來的痛苦</p>
+                    <div class="text-base text-yellow-600 font-medium">
+                        <i class="fas fa-sun mr-2"></i>
+                        美好事物的消逝
+                    </div>
+                </div>
+                <div class="p-8 rounded-xl border-3 bg-blue-50 border-blue-300 card-hover">
+                    <h3 class="font-bold text-2xl mb-4 text-blue-800">行苦</h3>
+                    <p class="text-gray-700 text-lg mb-4">無常變化本身的痛苦</p>
+                    <div class="text-base text-blue-600 font-medium">
+                        <i class="fas fa-sync-alt mr-2"></i>
+                        變化的本質
+                    </div>
+                </div>
+            </div>
+
+            <!-- 進度條 -->
+            <div id="progressSection" class="mb-6 p-4 bg-blue-50 rounded-xl border-2 border-blue-200">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-blue-800 font-medium">探索進度</span>
+                    <span id="progressText" class="text-blue-600 text-sm">0 / 8 個情境</span>
+                </div>
+                <div class="w-full bg-blue-100 rounded-full h-3">
+                    <div id="progressBar" class="progress-bar h-3 rounded-full" style="width: 0%"></div>
+                </div>
+                <p id="completionMessage" class="text-center text-blue-800 mt-2 hidden">
+                    ✨ 完成探索！準備好交流不同的觀點了嗎？
+                </p>
+            </div>
+
+            <!-- 遊戲區域 -->
+            <div id="gameArea" class="space-y-6 mb-8">
+                <!-- 情境項目將由JavaScript動態生成 -->
+            </div>
+
+            <!-- 按鈕區域 -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button id="showDiscussionsBtn" 
+                        class="px-8 py-4 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all shadow-lg button-hover flex items-center gap-3 text-lg">
+                    <i class="fas fa-eye"></i>
+                    看看不同觀點
+                </button>
+                <button id="resetBtn" 
+                        class="px-8 py-4 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition-all flex items-center gap-3 shadow-lg button-hover text-lg hidden">
+                    <i class="fas fa-redo"></i>
+                    再次探索
+                </button>
+            </div>
+
+            <!-- 完成後的分享 -->
+            <div id="completionSection" class="mt-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl text-center border-2 border-green-200 hidden">
+                <h2 class="text-2xl font-bold mb-4 text-green-800 flex items-center justify-center gap-2">
+                    <i class="fas fa-sparkles text-green-600"></i>
+                    感謝你的深入探索
+                </h2>
+                <p class="text-gray-700 leading-relaxed text-lg">
+                    每個人的生命經驗都是獨特的，對同一情境會有不同的感受和理解。<br/>
+                    這些「常見觀點」只是提供交流的參考，你的體會同樣真實且珍貴。<br/>
+                    重要的是開始細緻地覺察生活中各種苦的面向，並用心理解它們。<br/>
+                    <span class="text-green-700 font-medium mt-3 inline-block text-xl">
+                        沒有對錯，每一種覺察都是珍貴的洞見 🙏
+                    </span>
+                </p>
+            </div>
+
+            <!-- 深度理解 -->
+            <div class="mt-8 p-6 bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl border-2 border-amber-200">
+                <h3 class="font-bold text-xl mb-4 text-amber-800 flex items-center gap-2">
+                    <i class="fas fa-comments"></i>
+                    關於複雜情境的覺察
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 bg-white rounded-lg">
+                        <strong class="text-purple-700 flex items-center gap-2">
+                            <i class="fas fa-star"></i>
+                            為什麼沒有標準答案？
+                        </strong>
+                        <p class="mt-2 text-gray-700">生活中的苦往往是多層次的。同一個情境，你可能在不同時刻、不同心境下有不同的感受。這都是正常且有價值的。</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg">
+                        <strong class="text-purple-700 flex items-center gap-2">
+                            <i class="fas fa-lightbulb"></i>
+                            不同觀點的意義
+                        </strong>
+                        <p class="mt-2 text-gray-700">每個人注意到的面向反映了個人的經驗、當下的狀態和覺察的深度。沒有哪個觀點比較「正確」，都是理解苦的不同入口。</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg">
+                        <strong class="text-purple-700 flex items-center gap-2">
+                            <i class="fas fa-bullseye"></i>
+                            練習的價值
+                        </strong>
+                        <p class="mt-2 text-gray-700">重要的不是找到「正確答案」，而是培養對苦的敏銳覺察力。當你能細緻地觀察痛苦的不同面向，就更能以智慧和慈悲來面對它。</p>
+                    </div>
+                    <div class="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                        <p class="text-purple-800 italic flex items-center gap-2">
+                            <i class="fas fa-heart"></i>
+                            三苦的分類是幫助我們理解的工具，不是用來評判對錯的標準。你的每一次真誠觀察，都是在深化對生命的理解。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 遊戲數據
+        const categories = {
+            苦苦: {
+                description: "本質就是痛苦的感受",
+                color: "bg-red-100 border-red-300",
+                activeColor: "bg-red-200",
+                icon: "fas fa-heart-broken"
+            },
+            壞苦: {
+                description: "快樂消失帶來的痛苦",
+                color: "bg-yellow-100 border-yellow-300",
+                activeColor: "bg-yellow-200",
+                icon: "fas fa-sun"
+            },
+            行苦: {
+                description: "無常變化本身的痛苦",
+                color: "bg-blue-100 border-blue-300",
+                activeColor: "bg-blue-200",
+                icon: "fas fa-sync-alt"
+            }
+        };
+
+        const items = [
+            { 
+                id: 1, 
+                text: "看著鏡中的白髮和皺紋，感到難過", 
+                commonViews: ["行苦", "苦苦"],
+                discussion: "這個情境很豐富：有人感受到衰老變化的「行苦」（時光流逝的無常），也有人更注意到內心難過的「苦苦」（情緒本身的痛苦）。兩種觀察都很有洞察力。",
+                complexity: "多面向"
+            },
+            { 
+                id: 2, 
+                text: "升遷後壓力變大，懷念以前輕鬆的日子", 
+                commonViews: ["壞苦"],
+                discussion: "許多人會注意到「壞苦」：過去輕鬆的工作狀態不再了。雖然升遷是好事，但舒適感的消失帶來痛苦。你也可能從壓力本身（苦苦）或角色轉變（行苦）來理解。",
+                complexity: "需細辨"
+            },
+            { 
+                id: 3, 
+                text: "搬進夢想新家後，發現鄰居很吵而失眠", 
+                commonViews: ["苦苦"],
+                discussion: "多數人感受到「苦苦」：失眠本身就是痛苦。也有人注意到期待落空的「壞苦」面向。你的觀察角度反映了你關注的重點。",
+                complexity: "需細辨"
+            },
+            { 
+                id: 4, 
+                text: "孩子從依賴變獨立，既欣慰又失落", 
+                commonViews: ["行苦", "壞苦"],
+                discussion: "這個情境包含多重層次：孩子成長的變化流轉（行苦），以及親密依賴關係消失的失落（壞苦）。父母們的感受往往交織著這兩種苦。",
+                complexity: "多面向"
+            },
+            { 
+                id: 5, 
+                text: "熱戀期過後，發現對方的缺點感到煩躁", 
+                commonViews: ["壞苦"],
+                discussion: "很多人體會到「壞苦」：熱戀的美好感覺消失了。也有人從關係變化（行苦）或煩躁情緒本身（苦苦）的角度來看。每種理解都反映了不同的關係經驗。",
+                complexity: "需細辨"
+            },
+            { 
+                id: 6, 
+                text: "退休後失去工作身份認同，感到迷失", 
+                commonViews: ["行苦", "苦苦"],
+                discussion: "這個轉變可以從多個角度理解：人生角色的變化（行苦）、迷失感本身的痛苦（苦苦）。不同的人會根據自己的經驗有不同的感受重點。",
+                complexity: "多面向"
+            },
+            { 
+                id: 7, 
+                text: "吃完大餐後胃痛不舒服", 
+                commonViews: ["苦苦", "壞苦"],
+                discussion: "這個簡單的例子其實包含多層：胃痛的身體不適（苦苦）和享受美食的快樂結束（壞苦）。你注意到哪個面向，反映了你當下的覺察焦點。",
+                complexity: "多面向"
+            },
+            { 
+                id: 8, 
+                text: "看著老照片，感嘆青春不再", 
+                commonViews: ["行苦"],
+                discussion: "多數人感受到「行苦」：這是對時光流逝、青春不再的感嘆。也有人可能從失去青春活力（壞苦）或感嘆本身的憂傷（苦苦）來理解。都是有意義的觀察。",
+                complexity: "需細辨"
+            }
+        ];
+
+        // 遊戲狀態
+        let selected = {};
+        let showDiscussions = false;
+        let showHints = {};
+
+        // 初始化遊戲
+        function initGame() {
+            renderGameArea();
+            updateProgress();
+            setupEventListeners();
+        }
+
+        // 渲染遊戲區域
+        function renderGameArea() {
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = '';
+
+            items.forEach(item => {
+                const itemElement = createItemElement(item);
+                gameArea.appendChild(itemElement);
+            });
+        }
+
+        // 創建情境元素
+        function createItemElement(item) {
+            const div = document.createElement('div');
+            div.className = 'bg-gray-50 rounded-xl p-6 border-2 border-gray-200 hover:border-purple-300 transition-all card-hover';
+            div.innerHTML = `
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex-1">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-bold text-purple-700 text-2xl">${item.id}.</span>
+                            <span class="text-sm font-semibold px-4 py-2 rounded-full border-2 ${getComplexityStyle(item.complexity)}">
+                                ${item.complexity}
+                            </span>
+                        </div>
+                        <p class="text-gray-800 font-medium text-xl leading-relaxed">${item.text}</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4 mb-4">
+                    ${Object.entries(categories).map(([name, info]) => `
+                        <button
+                            onclick="handleSelect(${item.id}, '${name}')"
+                            class="category-button rounded-xl border-2 transition-all button-hover ${
+                                (selected[item.id] || []).includes(name)
+                                    ? info.activeColor + ' border-gray-600 font-bold shadow-lg selected-glow selected-button high-contrast'
+                                    : info.color + ' hover:border-gray-500 hover:shadow-md'
+                            } ${showDiscussions ? 'cursor-not-allowed opacity-70' : 'cursor-pointer'}"
+                            ${showDiscussions ? 'disabled' : ''}
+                        >
+                            <i class="${info.icon} mr-3 text-lg"></i>
+                            <span class="text-lg">${name}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                ${!showDiscussions ? `
+                    <button
+                        onclick="toggleHint(${item.id})"
+                        class="flex items-center gap-3 text-base text-purple-600 hover:text-purple-800 transition-colors button-hover font-medium py-2 px-4 rounded-lg hover:bg-purple-50"
+                    >
+                        <i class="fas fa-lightbulb text-lg"></i>
+                        ${showHints[item.id] ? '隱藏提示' : '需要提示嗎？'}
+                    </button>
+                ` : ''}
+
+                ${showHints[item.id] && !showDiscussions ? `
+                    <div class="mt-4 p-5 bg-purple-50 rounded-xl border-2 border-purple-300 fade-in">
+                        <p class="text-base text-purple-800 leading-relaxed">
+                            💭 可以思考：這個情境中，你最先注意到的是什麼？是某種痛苦感受？某種美好的消失？還是事物的變化本身？
+                            ${item.commonViews.length > 1 ? '<span class="block mt-3 italic font-medium">（有人會注意到不只一個面向喔）</span>' : ''}
+                        </p>
+                    </div>
+                ` : ''}
+                
+                ${showDiscussions ? `
+                    <div class="mt-6 comparison-section rounded-xl p-6 fade-in">
+                        <div class="flex items-center gap-3 mb-6">
+                            <i class="fas fa-balance-scale text-2xl text-slate-600"></i>
+                            <h3 class="text-xl font-bold text-slate-800">選擇對比分析</h3>
+                        </div>
+                        
+                        <!-- 學員選擇區域 -->
+                        ${selected[item.id] && selected[item.id].length > 0 ? `
+                            <div class="user-choice rounded-xl p-5 mb-4">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i class="fas fa-user text-blue-600 text-xl"></i>
+                                    <span class="text-lg font-bold text-blue-800">你的選擇</span>
+                                </div>
+                                <div class="flex flex-wrap gap-3">
+                                    ${selected[item.id].map(choice => `
+                                        <span class="px-4 py-2 rounded-lg text-base font-bold ${categories[choice].color} border-2 ${categories[choice].color.replace('bg-', 'border-')}">
+                                            <i class="${categories[choice].icon} mr-2"></i>
+                                            ${choice}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="bg-gray-100 rounded-xl p-5 mb-4 border-2 border-gray-300">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <i class="fas fa-user text-gray-500 text-xl"></i>
+                                    <span class="text-lg font-bold text-gray-600">你的選擇</span>
+                                </div>
+                                <p class="text-gray-500 italic">你沒有選擇任何答案</p>
+                            </div>
+                        `}
+                        
+                        <!-- 常見觀點區域 -->
+                        <div class="common-answer rounded-xl p-5 mb-4">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fas fa-users text-orange-600 text-xl"></i>
+                                <span class="text-lg font-bold text-orange-800">常見觀點</span>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                ${item.commonViews.map(view => `
+                                    <span class="px-4 py-2 rounded-lg text-base font-bold ${categories[view].color} border-2 ${categories[view].color.replace('bg-', 'border-')}">
+                                        <i class="${categories[view].icon} mr-2"></i>
+                                        ${view}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- 對比分析 -->
+                        <div class="analysis-box rounded-xl p-5 mb-4">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i class="fas fa-chart-line text-cyan-600 text-xl"></i>
+                                <span class="text-lg font-bold text-cyan-800">對比分析</span>
+                            </div>
+                            ${getComparisonAnalysis(item)}
+                        </div>
+                        
+                        <!-- 詳細說明 -->
+                        <div class="bg-white rounded-xl p-5 border-2 border-gray-200">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fas fa-lightbulb text-amber-600 text-xl"></i>
+                                <span class="text-lg font-bold text-amber-800">深度解析</span>
+                            </div>
+                            <p class="text-base text-gray-700 leading-relaxed">${item.discussion}</p>
+                        </div>
+                    </div>
+                ` : ''}
+            `;
+            return div;
+        }
+
+        // 獲取複雜度樣式
+        function getComplexityStyle(complexity) {
+            switch(complexity) {
+                case "需細辨": return "bg-yellow-100 text-yellow-700 border-yellow-300";
+                case "多面向": return "bg-purple-100 text-purple-700 border-purple-300";
+                default: return "bg-gray-100 text-gray-700 border-gray-300";
+            }
+        }
+
+        // 處理選擇
+        function handleSelect(itemId, category) {
+            if (showDiscussions) return;
+            
+            const current = selected[itemId] || [];
+            const newSelection = current.includes(category)
+                ? current.filter(c => c !== category)
+                : [...current, category];
+            
+            selected[itemId] = newSelection;
+            renderGameArea();
+            updateProgress();
+        }
+
+        // 切換提示
+        function toggleHint(itemId) {
+            showHints[itemId] = !showHints[itemId];
+            renderGameArea();
+        }
+
+        // 顯示所有討論
+        function showAllDiscussions() {
+            showDiscussions = true;
+            document.getElementById('showDiscussionsBtn').classList.add('hidden');
+            document.getElementById('resetBtn').classList.remove('hidden');
+            document.getElementById('completionSection').classList.remove('hidden');
+            renderGameArea();
+        }
+
+        // 重置遊戲
+        function reset() {
+            selected = {};
+            showDiscussions = false;
+            showHints = {};
+            document.getElementById('showDiscussionsBtn').classList.remove('hidden');
+            document.getElementById('resetBtn').classList.add('hidden');
+            document.getElementById('completionSection').classList.add('hidden');
+            renderGameArea();
+            updateProgress();
+        }
+
+        // 更新進度
+        function updateProgress() {
+            const completedCount = Object.keys(selected).length;
+            const totalCount = items.length;
+            const progressPercentage = (completedCount / totalCount) * 100;
+            
+            document.getElementById('progressText').textContent = `${completedCount} / ${totalCount} 個情境`;
+            document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+            
+            const completionMessage = document.getElementById('completionMessage');
+            if (completedCount === totalCount) {
+                completionMessage.classList.remove('hidden');
+                document.getElementById('showDiscussionsBtn').disabled = false;
+                document.getElementById('showDiscussionsBtn').classList.remove('opacity-50');
+            } else {
+                completionMessage.classList.add('hidden');
+                document.getElementById('showDiscussionsBtn').disabled = true;
+                document.getElementById('showDiscussionsBtn').classList.add('opacity-50');
+            }
+        }
+
+        // 獲取反饋訊息
+        function getFeedbackMessage(item) {
+            const userChoices = selected[item.id] || [];
+            const hasCommonView = userChoices.some(choice => item.commonViews.includes(choice));
+            const allCommonViews = userChoices.length === item.commonViews.length && 
+                                 userChoices.every(choice => item.commonViews.includes(choice));
+            
+            if (allCommonViews) {
+                return "你注意到了這個情境的豐富層次 ✨";
+            } else if (hasCommonView) {
+                return "你捕捉到了重要的面向！🌟";
+            } else {
+                return "你從獨特的角度觀察，這展現了你個人的生命體會 💫";
+            }
+        }
+
+        // 獲取對比分析
+        function getComparisonAnalysis(item) {
+            const userChoices = selected[item.id] || [];
+            const commonViews = item.commonViews;
+            
+            if (userChoices.length === 0) {
+                return `
+                    <div class="text-center p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <i class="fas fa-exclamation-triangle text-yellow-600 text-2xl mb-2"></i>
+                        <p class="text-yellow-800 font-medium">你沒有選擇任何答案</p>
+                        <p class="text-yellow-700 text-sm mt-1">建議重新思考這個情境，選擇你認為最符合的苦的類型</p>
+                    </div>
+                `;
+            }
+            
+            // 找出相同和不同的選擇
+            const matches = userChoices.filter(choice => commonViews.includes(choice));
+            const userOnly = userChoices.filter(choice => !commonViews.includes(choice));
+            const commonOnly = commonViews.filter(view => !userChoices.includes(view));
+            
+            let analysisHTML = '<div class="space-y-4">';
+            
+            // 相同選擇
+            if (matches.length > 0) {
+                analysisHTML += `
+                    <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <div class="match-indicator">✓</div>
+                        <div class="flex-1">
+                            <p class="font-bold text-green-800">相同觀點 (${matches.length}個)</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                ${matches.map(match => `
+                                    <span class="px-3 py-1 rounded-lg text-sm font-semibold ${categories[match].color} border ${categories[match].color.replace('bg-', 'border-')}">
+                                        <i class="${categories[match].icon} mr-1"></i>
+                                        ${match}
+                                    </span>
+                                `).join('')}
+                            </div>
+                            <p class="text-green-700 text-sm mt-2">你的觀察與多數人的觀點一致，這表示你對這個情境的理解很敏銳！</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // 學員獨有的選擇
+            if (userOnly.length > 0) {
+                analysisHTML += `
+                    <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div class="difference-indicator">+</div>
+                        <div class="flex-1">
+                            <p class="font-bold text-blue-800">你的獨特觀點 (${userOnly.length}個)</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                ${userOnly.map(choice => `
+                                    <span class="px-3 py-1 rounded-lg text-sm font-semibold ${categories[choice].color} border ${categories[choice].color.replace('bg-', 'border-')}">
+                                        <i class="${categories[choice].icon} mr-1"></i>
+                                        ${choice}
+                                    </span>
+                                `).join('')}
+                            </div>
+                            <p class="text-blue-700 text-sm mt-2">你注意到了其他人可能忽略的面向，這展現了你獨特的洞察力！</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // 常見觀點中學員沒選的
+            if (commonOnly.length > 0) {
+                analysisHTML += `
+                    <div class="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <div class="difference-indicator">?</div>
+                        <div class="flex-1">
+                            <p class="font-bold text-orange-800">你可能忽略的面向 (${commonOnly.length}個)</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                ${commonOnly.map(view => `
+                                    <span class="px-3 py-1 rounded-lg text-sm font-semibold ${categories[view].color} border ${categories[view].color.replace('bg-', 'border-')}">
+                                        <i class="${categories[view].icon} mr-1"></i>
+                                        ${view}
+                                    </span>
+                                `).join('')}
+                            </div>
+                            <p class="text-orange-700 text-sm mt-2">這些是許多人會注意到的面向，你可以思考一下是否也適用於這個情境。</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // 總結分析
+            let summaryText = '';
+            if (matches.length === commonViews.length && userOnly.length === 0) {
+                summaryText = '🎯 完美匹配！你的觀察與常見觀點完全一致，顯示你對這個情境有很深入的理解。';
+            } else if (matches.length > 0 && userOnly.length > 0) {
+                summaryText = '🌟 豐富的觀察！你既捕捉到了常見的面向，也有自己獨特的見解，這是很棒的覺察力。';
+            } else if (matches.length > 0) {
+                summaryText = '✅ 敏銳的觀察！你注意到了重要的面向，與多數人的觀點一致。';
+            } else {
+                summaryText = '💫 獨特的視角！你從不同的角度觀察這個情境，這展現了你個人的生命體會。';
+            }
+            
+            analysisHTML += `
+                <div class="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fas fa-star text-purple-600"></i>
+                        <span class="font-bold text-purple-800">總結</span>
+                    </div>
+                    <p class="text-purple-700 text-sm">${summaryText}</p>
+                </div>
+            `;
+            
+            analysisHTML += '</div>';
+            return analysisHTML;
+        }
+
+        // 設置事件監聽器
+        function setupEventListeners() {
+            document.getElementById('showDiscussionsBtn').addEventListener('click', showAllDiscussions);
+            document.getElementById('resetBtn').addEventListener('click', reset);
+        }
+
+        // 頁面加載完成後初始化
+        document.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
